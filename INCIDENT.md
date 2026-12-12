@@ -33,3 +33,13 @@ Symptom: the seed label does not receive the correct value
 cause : SEED was used before beeing declared
 Fix : Moved ARG SEED above the LABEL instruction in Dockerfile
 Prevent : Declare build arguments before referancing them
+
+
+## Fault 6: Incorrect port mapping format
+
+Symptom: Docker Compose cannot validate the port configuration
+Cause: Ports was defined as a string instead of a list
+Fix: Changed the ports configuration to a list in compose.yaml
+Prevent: Validate Compose files using docker compose config
+
+
