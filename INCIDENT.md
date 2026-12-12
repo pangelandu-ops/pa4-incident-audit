@@ -5,3 +5,11 @@ Cause:   The lsit of down devices were not sorted
 Fix:  added (sorted()) to the down list in linkwatch.py
 Prevent: Run automated tests to verifiy defvice order
 
+
+## Fault 2: Reveresed uptime arguments
+Symptom: Uptime returned 200% insted of 50%
+Cause : the function arguments were reversed
+Fix: Swapped the arguments in uptime function call
+prevent: use named arguments to avoind incorent argument order
+
+
