@@ -43,3 +43,9 @@ Fix: Changed the ports configuration to a list in compose.yaml
 Prevent: Validate Compose files using docker compose config
 
 
+## Fault 7: Incorrect creates path
+
+Symptom: ansible may repeatedly attempt to start the server
+Cause: the creates parameter checks the wrong directory
+Fix: Changed the creates path to the application directory
+Prevent: Ensure file paths match the working directory
