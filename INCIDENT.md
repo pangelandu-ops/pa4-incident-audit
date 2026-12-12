@@ -49,3 +49,11 @@ Symptom: ansible may repeatedly attempt to start the server
 Cause: the creates parameter checks the wrong directory
 Fix: Changed the creates path to the application directory
 Prevent: Ensure file paths match the working directory
+
+
+## Fault 8: Incorrect health check validation
+
+Symptom: The health check may accept an incorrect seed
+Cause:   The condition searches for a substring instead of comparing exact values
+Fix:     Changed the condition to compare the JSON seed with the expected seed
+Prevent: Validate individual JSON fields using exact comparisons

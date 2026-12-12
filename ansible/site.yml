@@ -53,7 +53,7 @@
         url: "http://localhost:{{ app_port }}/health"
         return_content: true
       register: health
-      failed_when: (seed | string) not in health.content
+      failed_when: (health.json.seed | int) != (seed | int)
 
   handlers:
     - name: Restart linkwatch
