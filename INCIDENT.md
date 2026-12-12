@@ -13,3 +13,9 @@ Fix: Swapped the arguments in uptime function call
 prevent: use named arguments to avoind incorent argument order
 
 
+## Fault 3: Missing repo checkout 
+
+Symptom: The test hob couldnt access the project files
+Cause : the checkout step was missing from the test job
+Fix : added action/checkout@v5 to ci.yml
+prevent: ensure the repo is checked out before running tests
