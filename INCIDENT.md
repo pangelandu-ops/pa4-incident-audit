@@ -26,3 +26,10 @@ symptom: the pipeline could succeed even if tests failed
 cause:  the || true cmd ignored failed exit codes
 Fix: removed || true from the test stage in jenkins file
 Prevent: verify that failed tests cause the pipeline to fail
+
+## Fault 5: build arguments declared too late
+
+Symptom: the seed label does not receive the correct value
+cause : SEED was used before beeing declared
+Fix : Moved ARG SEED above the LABEL instruction in Dockerfile
+Prevent : Declare build arguments before referancing them
